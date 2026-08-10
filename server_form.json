@@ -47,7 +47,7 @@
         "other@$other_forms": {}
       },
       {
-        "default@dynamic_default_form": {
+        "default@BP_COMMON_server_form.dynamic_default_form": {
           "$content": "$default_content"
         }
       }
