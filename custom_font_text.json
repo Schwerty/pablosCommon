@@ -4,6 +4,7 @@
   "symbol_grid_item@BP_COMMON.panel": {
     "$symbol_size|default": [5, 5],
     "$symbol_image_size|default": [5, 5],
+    "$symbol_color|default": [1, 1, 1],
     "$shadow|default": false,
     "size": "$symbol_size",
     "controls": [
@@ -47,6 +48,7 @@
         "symbol_texture": {
           "type": "image",
           "size": "$symbol_image_size",
+          "color": "$symbol_color",
           "texture": "#texture",
           "bindings": [
             {
