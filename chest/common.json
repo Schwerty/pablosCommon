@@ -1,0 +1,54 @@
+{
+  "namespace": "BP_COMMON_CHEST_common",
+
+  "default_base@BP_COMMON.panel": {
+    "controls": [
+      {
+        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+      },
+      { "player_inventory@BP_COMMON_CHEST_common.player_inventory": {} }
+    ]
+  },
+
+  "player_inventory@BP_COMMON.image": {
+    "size": [176, 96],
+    "texture": "textures/ui/dialog_background_opaque",
+    "controls": [
+      {
+        "inventory_label": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [7, 5],
+          "color": "$title_text_color",
+          "layer": 2,
+          "text": "container.inventory"
+        }
+      },
+      {
+        "inventory_grid": {
+          "type": "grid",
+          "size": [162, 54],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -26],
+          "grid_dimensions": [9, 3],
+          "grid_item_template": "common.grid_item_for_inventory",
+          "collection_name": "inventory_items"
+        }
+      },
+      {
+        "hotbar_grid": {
+          "type": "grid",
+          "size": [162, 18],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -5],
+          "grid_dimensions": [9, 1],
+          "grid_item_template": "common.grid_item_for_hotbar",
+          "collection_name": "hotbar_items"
+        }
+      }
+    ]
+  }
+}
