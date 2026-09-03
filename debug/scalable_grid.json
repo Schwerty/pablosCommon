@@ -26,7 +26,6 @@
         "$this": {
           "type": "panel",
           "size": [16, 16],
-
           "bindings": [
             {
               "source_property_name": "#toggle_state",
@@ -180,122 +179,23 @@
   "main": {
     "type": "panel",
     "size": ["100%", "100%"],
-    "controls": [
-      {
-        "toggleUPDATEGRID@BP_COMMON.toggle": {
-          "size": [32, 32],
-          "offset": [-60, 0]
-        }
-      },
-      {
-        "search_content@common.text_edit_box": {
-          "size": [120, 24],
-          "offset": [130, 0],
-          "$text_box_name": "portfolio_text_box",
-          "$text_edit_text_control": "search_portfolio",
-          "$place_holder_text": "Search..(Case sensitive)",
+          "$search_name": "ItemSearchForTest",
 
-          "$text_clear_button_enabled": true,
-          "$text_edit_box_clear_to_button_id": "button.search_bar_clear"
+    "controls": [
+  
+      {
+        "searchable@BP_COMMON_searchable_grid.main": {
         }
       },
       {
-        "BP_SLOT_TEMPLATE_-1": {
-          "type": "panel",
-          "property_bag": {
-            "#how_many_now": 0
-          },
-          "bindings": [
-            {
-              "binding_name": "#how_many_now"
-            }
-          ]
+        "searchable@BP_COMMON_searchable_grid.search_box": {
+          "offset": [0,100]
         }
       },
       {
-        "grid_lol_actual_stackpanel": {
-          "type": "collection_panel",
-          "collection_name": "grid_resizable_collection",
-          "size": [16, 16],
-          "controls": [
-            {
-              "one1@template": {
-                "$collection_index": 0
-              }
-            },
-            {
-              "two2@template": {
-                "$collection_index": 1,
-                "$texture": "textures/items/stick"
-              }
-            },
-            {
-              "three3@template": {
-                "$collection_index": 2,
-                "$texture": "textures/items/iron_ingot"
-              }
-            },
-            {
-              "fou4r@template": {
-                "$collection_index": 3,
-                "$texture": "textures/blocks/dirt"
-              }
-            },
-            {
-              "five5@template": {
-                "$collection_index": 4,
-                "$texture": "textures/items/gold_ingot"
-              }
-            },
-            {
-              "six6@template": {
-                "$collection_index": 5,
-                "$texture": "textures/items/gold_sword"
-              }
-            },
-            {
-              "seven7@template": {
-                "$collection_index": 6,
-                "$texture": "textures/items/iron_sword"
-              }
-            },
-            {
-              "eight8@template": {
-                "$collection_index": 7,
-                "$texture": "textures/items/diamond_sword"
-              }
-            },
-            {
-              "nine9@template": {
-                "$collection_index": 8,
-                "$texture": "textures/items/diamond_axe"
-              }
-            },
-            {
-              "ten10@template": {
-                "$collection_index": 9,
-                "$texture": "textures/items/diamond_pickaxe"
-              }
-            },
-            {
-              "eleven11@template": {
-                "$collection_index": 10,
-                "$texture": "textures/items/diamond_axe"
-              }
-            },
-            {
-              "twelve12@template": {
-                "$collection_index": 11,
-                "$texture": "textures/blocks/dirt"
-              }
-            },
-            {
-              "thirteen13@template": {
-                "$collection_index": 12,
-                "$texture": "textures/items/apple"
-              }
-            }
-          ]
+        "SEARCHABLE_GRID_TOGGLE_search_default@BP_COMMON.toggle": {
+          "size": [20,20],
+          "offset": [120,0]
         }
       }
     ]

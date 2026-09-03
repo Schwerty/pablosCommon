@@ -1,7 +1,7 @@
 {
   "namespace": "BP_COMMON_server_form",
 
-  // Edit these:
+  // Edit these: cap put them as references in own files
 
   "forms_modal@BP_COMMON.panel": {
     "controls": [
