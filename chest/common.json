@@ -10,6 +10,128 @@
     ]
   },
 
+  "cbi": {
+    "type": "image",
+    "size": [33, 240],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "texture": "textures/ui/item_cell"
+  },
+
+  "player_container@BP_COMMON.image": {
+    "size": ["100%cm + 14px", "100%cm + 10px"],
+    "texture": "textures/ui/dialog_background_opaque",
+    "$container_content|default": "BP_COMMON.image",
+    "layer": 0,
+    "$bottom_bigger|default": false,
+    "controls": [
+      {
+        "inventory_selected_icon_button@common.inventory_selected_icon_button": {}
+      },
+      {
+        "stack": {
+          "type": "stack_panel",
+          "size": ["100%cm", "100%c"],
+          "orientation": "vertical",
+          "layer": 2,
+          "$stack_controls": [
+            
+            {
+              "content@$container_content": {}
+            },
+            {
+              "pad@BP_COMMON.panel": { "size": [0, 1] }
+            },
+            {
+              "player_inventory@BP_COMMON_CHEST_common.player_inventory_content_centered": {}
+            }
+          ],
+          "variables": [
+            {
+              "requires": "$bottom_bigger",
+              "$stack_controls": [
+                {
+                  "content_holder@BP_COMMON.panel": {
+                    "size": ["100%sm", "100%c"],
+                    "min_size": ["100%c", "100%c"],
+                    "controls": [
+                      {
+                        "content@$container_content": {}
+                      }
+                    ]
+                  }
+                },
+                {
+                  "pad@BP_COMMON.panel": { "size": [0, 1] }
+                },
+                {
+                  "player_inventory@BP_COMMON_CHEST_common.player_inventory_content": {}
+                }
+              ]
+            }
+          ],
+          "controls": "$stack_controls"
+        }
+      }
+    ]
+  },
+
+  "player_inventory_content_centered@BP_COMMON.panel": {
+    "size": ["100%sm", "100%c"],
+    "min_size": ["100%c", "100%c"],
+    "controls": [
+      {
+        "inventory@player_inventory_content": {}
+      }
+    ]
+  },
+
+  "player_inventory_content": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": ["100%cm", "100%c"],
+    "controls": [
+      {
+        "inventory_label": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [7, 5],
+          "color": "$title_text_color",
+          "layer": 2,
+          "text": "container.inventory"
+        }
+      },
+      {
+        "inventory_grid": {
+          "type": "grid",
+          "size": [162, 54],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -26],
+          "grid_dimensions": [9, 3],
+          "grid_item_template": "common.grid_item_for_inventory",
+          "collection_name": "inventory_items"
+        }
+      },
+      {
+        "pad@BP_COMMON.panel": { "size": [0, 2] }
+      },
+      {
+        "hotbar_grid": {
+          "type": "grid",
+          "size": [162, 18],
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -5],
+          "grid_dimensions": [9, 1],
+          "grid_item_template": "common.grid_item_for_hotbar",
+          "collection_name": "hotbar_items"
+        }
+      }
+    ]
+  },
+
   "player_inventory@BP_COMMON.image": {
     "size": [176, 96],
     "texture": "textures/ui/dialog_background_opaque",

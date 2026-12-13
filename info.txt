@@ -1,7 +1,5 @@
 
 ADD THIS TO UI_DEFS: 
-        "ui/bp_common/common.json",
-        // 
         "ui/bp_common/debug/handler.json",
         "ui/bp_common/debug/control_ids.json",
         "ui/bp_common/debug/animated_button.json",
@@ -9,7 +7,10 @@ ADD THIS TO UI_DEFS:
         "ui/bp_common/debug/selection_wheel.json",
         "ui/bp_common/debug/string_length.json",
         // 
+        "ui/bp_common/common.json",
+        // 
         "ui/bp_common/chest/common.json",
+        "ui/bp_common/chest/handler.json",
         // 
         "ui/bp_common/server_form.json",
         "ui/bp_common/custom_font_text.json",
