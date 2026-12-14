@@ -59,6 +59,12 @@
               "binding_condition": "always"
             },
             {
+              "source_control_name": "$grid_id",
+              "source_property_name": "(#item_amount > $collection_index)",
+              "target_property_name": "#is_in_grid_range",
+              "binding_type": "view"
+            },
+            {
               "binding_name": "#hover_text",
               "binding_name_override": "#hover_text",
               "binding_type": "collection",
@@ -83,7 +89,7 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "((#updatestate = 'first') or #search_empty or #is_being_searched)",
+              "source_property_name": "(((#updatestate = 'first') or #search_empty or #is_being_searched) and #is_in_grid_range)",
               "target_property_name": "#showing",
               "binding_condition": "always"
             },
@@ -135,13 +141,13 @@
               "binding_condition": "always"
             },
             {
-              "source_property_name": "((#came_before - ((#came_before / 9) * 9)) * 1.0))",
+              "source_property_name": "((#came_before - ((#came_before / $rows) * $rows)) * 1.0))",
               "target_property_name": "#anchored_offset_value_x",
               "binding_type": "view",
               "binding_condition": "always"
             },
             {
-              "source_property_name": "((#came_before / 9) * 1.0))",
+              "source_property_name": "((#came_before / $rows) * 1.0))",
               "target_property_name": "#anchored_offset_value_y",
               "binding_type": "view",
               "binding_condition": "always"
@@ -172,6 +178,7 @@
     "$item|default": "BP_COMMON_custom_grid.grid_test_item",
     "$item_amount|default": 0, // only works if $item_amount_control and $item_amount_property are set to their default values
     "$collection_start|default": 0,
+    "$min_size|default": [0, 0],
     "$item_amount_control|default": "$grid_id",
     "$item_amount_property|default": "#length_default",
     "$rows|default": 9,
@@ -182,6 +189,39 @@
       }
     ],
     "controls": [
+      {
+        "no_item": {
+          "type": "label",
+          "size": ["100%sm", "default"],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "text_alignment": "center",
+          "layer": 1,
+          "text": "§8No item found..",
+          "bindings": [
+            {
+              "source_property_name": "#update_terminal_grid",
+              "target_property_name": "#updatestate",
+              "binding_type": "view",
+              "source_control_name": "TERMINAL_grid_update_data",
+              "binding_condition": "always"
+            },
+            {
+              "source_property_name": "(#Counter_now + (#updatestate * 0))",
+              "target_property_name": "#amount",
+              "binding_type": "view",
+              "source_control_name": "('BP_SLOT_TEMPLATE_' + $grid_id + '_' + $item_amount )",
+              "binding_condition": "always"
+            },
+            {
+              "source_property_name": "(#amount = 0)",
+              "target_property_name": "#visible",
+              "binding_type": "view",
+              "binding_condition": "always"
+            }
+          ]
+        }
+      },
       {
         "$grid_id": {
           "type": "panel",
@@ -220,6 +260,13 @@
           },
           "bindings": [
             {
+              "source_property_name": "#update_terminal_grid",
+              "target_property_name": "#updatestate",
+              "binding_type": "view",
+              "source_control_name": "TERMINAL_grid_update_data",
+              "binding_condition": "always"
+            },
+            {
               "binding_type": "view",
               "source_control_name": "$grid_id",
               "source_property_name": "#item_amount",
@@ -227,8 +274,15 @@
               "binding_condition": "always"
             },
             {
+              "source_property_name": "(#Counter_now + (#updatestate * 0))",
+              "target_property_name": "#amount",
               "binding_type": "view",
-              "source_property_name": "((#item_amount / (#rows + 1)) + 1)",
+              "source_control_name": "('BP_SLOT_TEMPLATE_' + $grid_id + '_' + $item_amount )",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(((#amount / (#rows + 1)) + 1) + (#updatestate * 0))",
               "target_property_name": "#collection_length"
             }
           ]
@@ -240,7 +294,7 @@
           "orientation": "horizontal",
           "layer": -10,
           "size": ["100%c", 0],
-          "visible": false,
+          "min_size": "$min_size",
           "factory": {
             "name": "custom_stack_repeat",
             "control_name": "$item"
