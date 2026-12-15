@@ -25,7 +25,7 @@
           "size": [0, 0],
           "bindings": [
             {
-              "source_property_name": "((#Counter_previous + (#showing * 1))  + (#updatestate * 0))",
+              "source_property_name": "((#Counter_previous + (#showing * 1)) * (#updatestate * 1))",
               "target_property_name": "#Counter_now",
               "binding_type": "view",
               "source_control_name": "DATA",
@@ -182,6 +182,8 @@
     "$item_amount_control|default": "$grid_id",
     "$item_amount_property|default": "#length_default",
     "$rows|default": 9,
+    "min_size": "$min_size",
+
     "$collection_name|default": "container_items",
     "$search_binding|default": [
       {
@@ -251,6 +253,7 @@
           "orientation": "vertical",
           "layer": -10,
           "size": [0, "100%c"],
+          "clips_children": true,
           "factory": {
             "name": "custom_stack_repeat",
             "control_name": "$item"
@@ -293,8 +296,8 @@
           "type": "stack_panel",
           "orientation": "horizontal",
           "layer": -10,
+          "clips_children": true,
           "size": ["100%c", 0],
-          "min_size": "$min_size",
           "factory": {
             "name": "custom_stack_repeat",
             "control_name": "$item"
